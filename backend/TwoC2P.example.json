@@ -1,0 +1,8 @@
+﻿{
+  "TwoC2P": {
+    "MerchantId": "JT01",
+    "SecretKey": "",
+    "FrontendReturnUrl": "http://localhost:3000/payment/result",
+    "BackendReturnUrl": "http://127.0.0.1:5180/api/payments/2c2p/notification"
+  }
+}
