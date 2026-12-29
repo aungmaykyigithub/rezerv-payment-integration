@@ -21,9 +21,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 viewBox="0 0 36 36"
                 aria-hidden="true"
               >
-                <rect width="36" height="36" rx="11" fill="#5842e4" />
+                <rect width="36" height="36" rx="11" fill="#00b960" />
                 <path
-                  fill="white"
+                  fill="#083133"
                   d="M9 8h13a7 7 0 0 1 0 14l6 6h-8l-7-8 3-4h6a1.5 1.5 0 0 0 0-3H9zM9 17h5l-5 11H4z"
                 />
               </svg>

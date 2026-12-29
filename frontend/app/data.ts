@@ -50,6 +50,7 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public missingResponse = false,
   ) {
     super(message);
   }
@@ -61,6 +62,7 @@ export async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(
       res.status,
       data?.title || "Unable to reach the checkout service.",
+      res.status >= 500 && !data?.title,
     );
   }
   return res.json();

@@ -18,6 +18,8 @@ if (builder.Environment.IsDevelopment() && password is null && config.GetConnect
             line.StartsWith(prefix, StringComparison.Ordinal))?[prefix.Length..];
 }
 
+// register servies
+
 builder.Services.AddInfrastructure(config.GetConnectionString("MySql"), password,
     config.GetConnectionString("Redis") ?? "127.0.0.1:6379");
 builder.Services.AddScoped<CheckReadiness>();
@@ -27,12 +29,17 @@ builder.Services.AddProblemDetails();
 
 var sandbox = config.GetSection("TwoC2P").Get<TwoC2POptions>() ?? new();
 builder.Services.AddSingleton(sandbox);
-builder.Services.AddHttpClient<IPaymentProvider, TwoC2PClient>(client =>
+builder.Services.AddHttpClient<IPaymentProvider, TwoC2PClient>(client =>  //Register လုပ်တဲ့ case  Dependency Injection (DI) လို့ခေါ်
 {
     client.Timeout = TimeSpan.FromSeconds(25);
     client.MaxResponseContentBufferSize = 131072;
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
+// end register servies
+
+
+
+//  Start LI Sandbox Connectivity & Inquiry Probe (2c2p)
 var app = builder.Build();
 if (app.Environment.IsDevelopment() && args.Contains("--sandbox-check"))
 {
@@ -66,6 +73,10 @@ if (app.Environment.IsDevelopment() && args.Contains("--sandbox-check"))
     }
     return;
 }
+//end
+
+
+// 5. Dev Auto-Migration & Middleware / Endpoints
 if (app.Environment.IsDevelopment())
 {
     await using var scope = app.Services.CreateAsyncScope();

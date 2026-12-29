@@ -31,6 +31,8 @@ const { chromium } = require("playwright-core"),
         r.request().postDataJSON(),
       ]);
       await new Promise((t) => setTimeout(t, 250));
+      if (calls.length === 3)
+        return r.fulfill({ status: 500, body: "Internal Server Error" });
       if (calls.length === 1)
         return r.fulfill({
           status: 409,
@@ -83,6 +85,8 @@ const { chromium } = require("playwright-core"),
 
     assert.notEqual(calls[1][0], calls[2][0]);
     assert.equal(calls[2][1].customerCardId, 5);
+    assert.equal(calls.length, 4);
+    assert.deepEqual(calls[2], calls[3]);
     status = "Succeeded";
     await p.getByText("Payment succeeded").waitFor();
     assert(inquiries > 0);

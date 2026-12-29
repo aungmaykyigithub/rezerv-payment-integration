@@ -1,4 +1,4 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RezervPayment.Application;
@@ -79,7 +79,7 @@ public sealed class TwoC2PClient : IPaymentProvider
     {
         ValidateOrder(order);
         var reply = await SignedPostAsync("paymentInquiry",
-            new { merchantID = options.MerchantId, order.InvoiceNo, locale = "en" }, ct);
+            new { merchantID = options.MerchantId, order.InvoiceNo, locale = "en" }, ct);//Request တည်ဆောက်
         if (reply.RespCode == "2002")
             throw new PaymentNotFoundException();
         return Confirm(reply, order);
@@ -134,13 +134,13 @@ public sealed class TwoC2PClient : IPaymentProvider
 
     private async Task<Reply> SignedPostAsync(string path, object body, CancellationToken ct)
     {
-        var envelope = await PostAsync<Envelope>(path, new { payload = jwt.Sign(JsonSerializer.Serialize(body, Json)) }, ct);
+        var envelope = await PostAsync<Envelope>(path, new { payload = jwt.Sign(JsonSerializer.Serialize(body, Json)) }, ct);//ြjwt လုပ်တဲ့ပိုင်း
         return await DecodeAsync(envelope.Payload);
     }
 
     private async Task<T> PostAsync<T>(string path, object body, CancellationToken ct) where T : class
     {
-        using var result = await http.PostAsJsonAsync(new Uri(Sandbox, path), body, Json, ct);
+        using var result = await http.PostAsJsonAsync(new Uri(Sandbox, path), body, Json, ct);//2C2P ကို api တကယ်ခေါ်တဲ့ အပိုင်း
         result.EnsureSuccessStatusCode();
         return await result.Content.ReadFromJsonAsync<T>(Json, ct)
             ?? throw new PaymentProtocolException("Missing provider response.");

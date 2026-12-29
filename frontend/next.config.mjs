@@ -1,6 +1,7 @@
 const backend = process.env.REZERV_API_URL || "http://127.0.0.1:5180";
 export default {
-  experimental: { cpus: 1 },
+  // Checkout allows 95 seconds for the provider, then saves the result.
+  experimental: { cpus: 1, proxyTimeout: 120_000 },
   async rewrites() {
     return [
       "/api/customers",

@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --ink: #191c32;
-  --muted: #636981;
-  --line: #e3e5ef;
-  --accent: #5641df;
+  --ink: #083133;
+  --muted: #516866;
+  --line: #dce8e3;
+  --accent: #007746;
 }
 * {
   box-sizing: border-box;
 }
 body {
-  background: #f5f6fb;
+  background: #f5f9f7;
   color: var(--ink);
   font:
     500 15px/1.55 "Manrope Variable",
@@ -41,8 +41,8 @@ header {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 20px;
-  color: #5843ca;
-  background: #f0edff;
+  color: #075c3b;
+  background: #dff9e9;
   font-size: 13px;
   font-weight: 750;
 }
@@ -78,8 +78,8 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 22px;
   box-shadow:
-    0 6px 18px #20215a06,
-    0 2px 3px #20215a03;
+    0 6px 18px #08313306,
+    0 2px 3px #08313303;
   min-width: 0;
 }
 .fields {
@@ -108,7 +108,7 @@ label {
   position: absolute;
   width: 19px;
   left: 16px;
-  color: #686e86;
+  color: #526e68;
   pointer-events: none;
 }
 .selectbox svg:last-child {
@@ -117,6 +117,7 @@ label {
 }
 select {
   width: 100%;
+  min-width: 0;
   appearance: none;
   padding: 0 40px 0 46px;
   white-space: nowrap;
@@ -124,16 +125,16 @@ select {
   cursor: pointer;
   height: 53px;
   border-radius: 11px;
-  border: 1px solid #d9dcea;
+  border: 1px solid #ceded7;
   background: white;
   font-weight: 600;
   font-size: 14px;
 }
 select:hover {
-  border-color: #9f98d8;
+  border-color: #00b960;
 }
 :focus-visible {
-  outline: 3px solid #aaa0ff;
+  outline: 3px solid #00854c;
   outline-offset: 3px;
 }
 .divider {
@@ -147,13 +148,13 @@ select:hover {
   gap: 13px;
   margin: 0;
   padding: 18px;
-  border: 1px solid #daddeb;
+  border: 1px solid #ceded7;
   border-radius: 12px;
 }
 .method:has(:checked) {
-  border-color: #6a54ed;
-  background: #f6f5ff;
-  box-shadow: inset 0 0 0 0.45px #6a54ed;
+  border-color: #00a457;
+  background: #effcf4;
+  box-shadow: inset 0 0 0 0.45px #00a457;
 }
 .method:has(:checked) svg {
   color: var(--accent);
@@ -184,7 +185,7 @@ input[type="radio"] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(113deg, #3628a9, #6747ef 65%, #9076ff);
+  background: linear-gradient(113deg, #083133, #006848 65%, #00b960);
   color: white;
   border-radius: 14px;
   min-height: 145px;
@@ -196,13 +197,13 @@ input[type="radio"] {
   gap: 10px;
 }
 .pass2 {
-  background: linear-gradient(115deg, #144076, #158797);
+  background: linear-gradient(115deg, #083133, #007878);
 }
 .pass3 {
-  background: linear-gradient(115deg, #202055, #433cae);
+  background: linear-gradient(115deg, #07362a, #26814b);
 }
 .pass4 {
-  background: linear-gradient(115deg, #431658, #b24b88);
+  background: linear-gradient(115deg, #163734, #587628);
 }
 .art {
   position: absolute;
@@ -218,6 +219,7 @@ input[type="radio"] {
   letter-spacing: -0.6px;
   line-height: 1.15;
   width: 61%;
+  overflow-wrap: anywhere;
 }
 .ticket-label {
   font-size: 10px;
@@ -250,7 +252,7 @@ dd {
   overflow-wrap: anywhere;
 }
 .total {
-  border-top: 1px dashed #d9dce9;
+  border-top: 1px dashed #ceded7;
   margin: 20px 0;
   padding-top: 18px;
 }
@@ -274,17 +276,17 @@ dd {
   justify-content: center;
   gap: 9px;
   border-radius: 12px;
-  background: var(--accent);
-  color: white;
+  background: #00c066;
+  color: #062729;
   width: 100%;
   font-size: 16px;
   font-weight: 750;
   min-height: 54px;
   transition: background 0.2s;
-  box-shadow: 0 3px 6px #4537cf22;
+  box-shadow: 0 3px 6px #00774622;
 }
 .primary:hover {
-  background: #4031b9;
+  background: #00a957;
 }
 .primary:disabled {
   opacity: 0.65;
@@ -299,11 +301,11 @@ dd {
 .powered b {
   font-size: 15px;
   font-weight: 850;
-  color: #353951;
+  color: #083133;
 }
 footer.wrap {
   font-size: 13px;
-  color: #71778b;
+  color: #536a66;
   padding: 28px 0 36px;
 }
 .alert {
@@ -336,7 +338,7 @@ footer.wrap {
   font: 13px monospace;
 }
 .status-icon {
-  background: #efebff;
+  background: #dff9e9;
   color: var(--accent);
   width: 68px;
   height: 68px;
@@ -366,7 +368,7 @@ footer.wrap {
   gap: 7px;
   align-items: center;
 }
-@media (max-width: 920px) {
+@media (max-width: 1024px) {
   .checkout-grid {
     grid-template-columns: 1.2fr 1fr;
     gap: 16px;
@@ -389,9 +391,49 @@ footer.wrap {
     transform: translateY(-50%);
   }
 }
-@media (max-width: 740px) {
+@media (min-width: 801px) and (max-height: 820px) {
+  header {
+    height: 60px;
+  }
+  .intro {
+    margin: 16px 0;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .fields,
+  .summary {
+    padding: 18px 22px;
+  }
+  label {
+    margin: 12px 0 6px;
+  }
+  select {
+    height: 46px;
+  }
+  .divider {
+    margin: 16px 0;
+  }
+  .method {
+    padding: 12px;
+  }
+  .ticket {
+    min-height: 120px;
+    margin: 12px 0;
+    padding: 14px 18px;
+    gap: 6px;
+  }
+  .total {
+    margin: 12px 0;
+    padding-top: 10px;
+  }
+  footer.wrap {
+    padding: 14px 0;
+  }
+}
+@media (max-width: 800px) {
   .wrap {
-    max-width: 540px;
+    max-width: 600px;
   }
   .checkout-grid {
     grid-template-columns: 1fr;

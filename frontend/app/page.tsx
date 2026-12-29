@@ -42,17 +42,17 @@ function Pass({ product }: { product: Product }) {
         <defs>
           <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="white" />
-            <stop offset=".22" stopColor="#eceaff" />
-            <stop offset=".72" stopColor="#9487ff" />
-            <stop offset="1" stopColor="#493bb8" />
+            <stop offset=".22" stopColor="#eafff3" />
+            <stop offset=".72" stopColor="#68eaa2" />
+            <stop offset="1" stopColor="#007746" />
           </linearGradient>
           <linearGradient id="vinyl" x2=".9" y2="1">
-            <stop stopColor="#f0f0ff" />
-            <stop offset=".42" stopColor="#b6afff" />
-            <stop offset="1" stopColor="#6954f1" />
+            <stop stopColor="#f4fff8" />
+            <stop offset=".42" stopColor="#bfffce" />
+            <stop offset="1" stopColor="#19bd79" />
           </linearGradient>
           <g id="plate">
-            <rect x="0" y="-37" width="21" height="74" rx="8" fill="#3624a3" />
+            <rect x="0" y="-37" width="21" height="74" rx="8" fill="#06463c" />
             <rect
               x="4"
               y="-38"
@@ -67,7 +67,7 @@ function Pass({ product }: { product: Product }) {
               strokeWidth="2"
               fill="none"
             />
-            <rect x="21" y="-26" width="15" height="52" rx="6" fill="#4230bb" />
+            <rect x="21" y="-26" width="15" height="52" rx="6" fill="#006047" />
             <rect
               x="24"
               y="-27"
@@ -104,7 +104,7 @@ function Pass({ product }: { product: Product }) {
           <use href="#plate" x="24" transform="scale(-1 1)" />
         </g>
         <path
-          fill="white"
+          fill="#083133"
           d="M214 22l2 8 8 2-8 2-2 8-2-8-8-2 8-2zm116 59 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"
         />
       </svg>
@@ -220,13 +220,21 @@ export default function Checkout() {
         : { ...choice, key: freshKey.current };
       sessionStorage.setItem(storageKey, JSON.stringify(attempt));
       freshKey.current = crypto.randomUUID();
-      const response = await api<Start>("checkout", {
+      const request: RequestInit = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Idempotency-Key": attempt.key,
         },
         body: JSON.stringify(choice),
+      };
+      // Replay once with the identical key and body if the proxy lost the reply.
+      // The API returns the reserved invoice or reports checkout in progress.
+      const response = await api<Start>("checkout", request).catch(async (err) => {
+        if (!(err instanceof ApiError ? err.missingResponse : err instanceof TypeError))
+          throw err;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        return api<Start>("checkout", request);
       });
       sessionStorage.setItem(
         storageKey,
@@ -242,7 +250,11 @@ export default function Checkout() {
           "/result?invoiceNo=" + encodeURIComponent(response.invoiceNo),
         );
     } catch (e) {
-      setError(message(e));
+      setError(
+        e instanceof TypeError || (e instanceof ApiError && e.missingResponse)
+          ? "Payment status is unknown. Check your transaction before starting another payment."
+          : message(e),
+      );
       setBusy(false);
       sending.current = false;
     }

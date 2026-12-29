@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using RezervPayment.Domain;
 
 namespace RezervPayment.Application;
@@ -77,7 +77,7 @@ public sealed class CheckoutService(ICheckoutStore store, ICheckoutLock locks, I
 
         var row = new Transaction
         {
-            InvoiceNo = "INV" + Guid.NewGuid().ToString("N")[..24],
+            InvoiceNo = "INV" + Guid.NewGuid().ToString("N")[..24],//invoice geneate case
             IdempotencyKey = key, CustomerId = request.CustomerId, ProductId = request.ProductId,
             CustomerCardId = request.CustomerCardId, Amount = product.Price, Currency = product.Currency,
             Status = TransactionStatus.Pending
@@ -90,7 +90,7 @@ public sealed class CheckoutService(ICheckoutStore store, ICheckoutLock locks, I
         PaymentResult result;
         try
         {
-            result = await provider.StartAsync(Order(row, product), token, timeout.Token);
+            result = await provider.StartAsync(Order(row, product), token, timeout.Token); //Payment Service ခေါ်  provider က TwoC2PClient
         }
         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException
             or PaymentProtocolException or JsonException)
